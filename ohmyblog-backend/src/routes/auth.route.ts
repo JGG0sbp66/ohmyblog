@@ -63,6 +63,9 @@ export const authRoute = new Elysia({ name: "authRoute" }).group(
 						if (!challengeCookie) {
 							throw new Error("认证服务不可用：Cookie 插件未初始化");
 						}
+						// TODO(HTTP 访问无法登录)：这里的 secure 和 auth_token 是同一个问题，
+						// HTTP 直连时 challenge cookie 同样存不下，两步验证第二步必然失败。
+						// 修复时和 utils/auth-cookie.ts 一起改（见那边的同名 TODO）。
 						challengeCookie.set({
 							value: result.challenge.challengeId,
 							httpOnly: true,
