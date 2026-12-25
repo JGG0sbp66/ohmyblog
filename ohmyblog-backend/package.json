@@ -24,35 +24,34 @@
 	},
 	"dependencies": {
 		"@elysiajs/jwt": "^1.4.2",
-		"@elysiajs/openapi": "^1.4.15",
+		"@elysiajs/openapi": "^1.4.17",
 		"@paralleldrive/cuid2": "^3.3.0",
 		"@react-email/components": "^1.0.12",
 		"consola": "^3.4.2",
 		"culori": "^4.0.2",
-		"drizzle-orm": "^0.45.2",
-		"elysia": "^1.4.28",
+		"drizzle-orm": "^0.45.4",
+		"elysia": "^1.4.34",
 		"feed": "^6.0.0",
-		"nodemailer": "^9.0.5",
-		"otpauth": "^9.5.1",
-		"react": "^19.2.5",
-		"react-dom": "^19.2.5",
-		"zod": "^4.4.3"
+		"nodemailer": "^11.2.0",
+		"otpauth": "^9.6.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.4.14",
-		"@libsql/client": "0.17.4",
-		"@react-email/ui": "6.9.2",
+		"@biomejs/biome": "^2.6.12",
+		"@libsql/client": "0.18.0",
+		"@react-email/ui": "6.11.23",
 		"@types/culori": "^4.0.1",
-		"@types/node": "^25.6.0",
-		"@types/nodemailer": "^8.0.1",
-		"@types/react": "^19.2.14",
-		"@types/react-dom": "^19.2.3",
-		"bun-types": "^1.4.0",
-		"drizzle-kit": "^0.31.10",
-		"react-email": "^6.9.2"
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"bun-types": "^1.5.0",
+		"drizzle-kit": "^0.31.11",
+		"react-email": "^6.11.23"
 	},
 	"module": "src/index.js",
 	"overrides": {
-		"@esbuild-kit/core-utils>esbuild": "0.28.1"
+		"@esbuild-kit/core-utils>esbuild": "0.28.2"
 	}
 }

@@ -132,23 +132,23 @@ server {
 
 ## ⚡ 可用命令
 
-| 命令 | 说明 |
-| --- | --- |
-| `bun run dev` | 开发模式（热重载） |
-| `bun run start` | 生产模式 |
-| `bun run debug` | 调试模式 |
-| `bun run lint` | 代码检查 |
-| `bun run format` | 代码格式化 |
-| `bun run lint:fix` | 自动修复检查项 |
-| `bun run db:push` | 推送 schema 到数据库 |
-| `bun run db:studio` | 打开 Drizzle Studio |
-| `bun run db:gen` | 生成迁移文件 |
-| `bun run db:migrate` | 执行迁移 |
-| `bun run build:win` | 构建 Windows 产物 |
-| `bun run build:linux` | 构建 Linux 产物 |
+| 命令                       | 说明                 |
+| -------------------------- | -------------------- |
+| `bun run dev`              | 开发模式（热重载）   |
+| `bun run start`            | 生产模式             |
+| `bun run debug`            | 调试模式             |
+| `bun run lint`             | 代码检查             |
+| `bun run format`           | 代码格式化           |
+| `bun run lint:fix`         | 自动修复检查项       |
+| `bun run db:push`          | 推送 schema 到数据库 |
+| `bun run db:studio`        | 打开 Drizzle Studio  |
+| `bun run db:gen`           | 生成迁移文件         |
+| `bun run db:migrate`       | 执行迁移             |
+| `bun run build:win`        | 构建 Windows 产物    |
+| `bun run build:linux`      | 构建 Linux 产物      |
 | `bun run build:linux-musl` | 构建 Linux musl 产物 |
-| `bun run build:mac` | 构建 macOS 产物 |
-| `bun run docker` | 构建 Docker 镜像 |
+| `bun run build:mac`        | 构建 macOS 产物      |
+| `bun run docker`           | 构建 Docker 镜像     |
 
 ## 🗄️ 数据库与迁移
 
