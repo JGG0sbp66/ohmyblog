@@ -9,7 +9,7 @@ import {
   Code2,
   Minus,
   ListCollapse,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import {
   RiDoubleQuotesL,
   RiListCheck3,

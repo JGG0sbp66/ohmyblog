@@ -1,6 +1,6 @@
 <!-- src/components/common/list/EmptyState.vue -->
 <script setup lang="ts">
-import { Inbox } from "lucide-vue-next";
+import { Inbox } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 
 const { t } = useLang();

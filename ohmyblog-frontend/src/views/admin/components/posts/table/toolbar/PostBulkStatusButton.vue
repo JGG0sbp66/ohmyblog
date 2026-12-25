@@ -1,7 +1,7 @@
 <!-- src/views/admin/components/posts/table/toolbar/PostBulkStatusButton.vue -->
 <script setup lang="ts">
 import { ref, computed } from "vue";
-import { ListRestart, MoveRight } from "lucide-vue-next";
+import { ListRestart, MoveRight } from "@lucide/vue";
 import BaseTag from "@/components/base/tag/BaseTag.vue";
 import ButtonPrimary from "@/components/base/button/ButtonPrimary.vue";
 import ConfirmListModal from "@/components/base/pop/ConfirmListModal.vue";

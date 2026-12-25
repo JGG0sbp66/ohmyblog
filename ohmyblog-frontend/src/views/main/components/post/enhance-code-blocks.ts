@@ -29,7 +29,7 @@ import { useToast } from "@/composables/toast.hook";
 
 type Translate = (key: string) => string;
 
-// lucide-vue-next 的 <Copy :size="13" /> / <Check :size="13" /> 等价 SVG 串，
+// @lucide/vue 的 <Copy :size="13" /> / <Check :size="13" /> 等价 SVG 串，
 // 保证与编辑器复制按钮的图标逐像素一致。
 const COPY_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
 const CHECK_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"/></svg>`;

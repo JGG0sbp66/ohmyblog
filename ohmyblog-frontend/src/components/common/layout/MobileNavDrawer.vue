@@ -9,7 +9,7 @@
 import { watch, useTemplateRef, type Component } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { onClickOutside, useScrollLock } from "@vueuse/core";
-import { X } from "lucide-vue-next";
+import { X } from "@lucide/vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import SidebarButton from "@/components/base/button/SidebarButton.vue";
 import { useLang } from "@/composables/lang.hook";

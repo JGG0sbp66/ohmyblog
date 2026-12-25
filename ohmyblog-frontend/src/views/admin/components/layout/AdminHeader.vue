@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import { Menu } from "lucide-vue-next";
+import { Menu } from "@lucide/vue";
 import { RiHome5Line } from "@remixicon/vue";
 import { useLang } from "@/composables/lang.hook";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";

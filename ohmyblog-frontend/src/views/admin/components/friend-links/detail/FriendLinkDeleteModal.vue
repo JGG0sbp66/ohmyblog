@@ -7,7 +7,7 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { Trash2 } from "lucide-vue-next";
+import { Trash2 } from "@lucide/vue";
 import ConfirmModal from "@/components/base/pop/ConfirmModal.vue";
 import { useLang } from "@/composables/lang.hook";
 import { getFriendLinkInitial } from "@/utils/friend-link";

@@ -1,7 +1,7 @@
 <!-- src/views/admin/components/posts/editor/content/menus/handle/states/HandleTableMenuItem.vue -->
 <script setup lang="ts">
 import { ref } from "vue";
-import { ChevronRight } from "lucide-vue-next";
+import { ChevronRight } from "@lucide/vue";
 import { RiTableView } from "@remixicon/vue";
 import type { Editor } from "@tiptap/core";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";

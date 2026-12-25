@@ -11,7 +11,7 @@
 -->
 <script setup lang="ts">
 import { ref, watch } from "vue";
-import { Eye } from "lucide-vue-next";
+import { Eye } from "@lucide/vue";
 import { useSessionStorage, useStorage } from "@vueuse/core";
 import ConfirmModal from "@/components/base/pop/ConfirmModal.vue";
 import { useLang } from "@/composables/lang.hook";

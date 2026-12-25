@@ -1,6 +1,6 @@
 <!-- src/views/admin/components/posts/editor/content/menus/handle/states/HandleEmptyState.vue -->
 <script setup lang="ts">
-import { Plus } from "lucide-vue-next";
+import { Plus } from "@lucide/vue";
 import type { Editor } from "@tiptap/core";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import DropButton from "@/components/common/button/DropButton.vue";

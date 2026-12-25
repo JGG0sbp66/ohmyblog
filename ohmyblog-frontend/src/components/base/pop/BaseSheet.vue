@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { X } from "lucide-vue-next";
+import { X } from "@lucide/vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import { useSheetDrag } from "@/components/base/pop/composables/sheet-drag.hook";
 

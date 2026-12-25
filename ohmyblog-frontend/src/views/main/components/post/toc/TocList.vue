@@ -1,7 +1,7 @@
 <!-- src/views/main/components/post/toc/TocList.vue -->
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from "vue";
-import { CircleArrowUp } from "lucide-vue-next";
+import { CircleArrowUp } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import ButtonThird from "@/components/base/button/ButtonThird.vue";
 import type { TocHeading } from "./extract-headings";

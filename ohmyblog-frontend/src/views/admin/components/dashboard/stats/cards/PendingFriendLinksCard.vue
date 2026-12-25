@@ -4,7 +4,7 @@
  * 通过 useFriendLinkStore 读取共享 pendingCount，与侧边栏 badge 保持同步
  */
 import { onMounted, ref } from "vue";
-import { Link } from "lucide-vue-next";
+import { Link } from "@lucide/vue";
 import { storeToRefs } from "pinia";
 import { useLang } from "@/composables/lang.hook";
 import DashboardCardLayout from "../DashboardCardLayout.vue";

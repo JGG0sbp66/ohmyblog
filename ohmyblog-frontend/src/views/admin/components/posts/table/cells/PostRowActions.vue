@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { RiQuillPenLine } from "@remixicon/vue";
-import { Trash2, TriangleAlert } from "lucide-vue-next";
+import { Trash2, TriangleAlert } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import { useToast } from "@/composables/toast.hook";
 import ConfirmModal from "@/components/base/pop/ConfirmModal.vue";

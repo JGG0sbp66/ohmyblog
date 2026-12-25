@@ -16,7 +16,7 @@ import {
   ListCollapse,
   Code2,
   Quote,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import { BLOCK_COMMANDS, IMAGE_ICON_COLOR } from "../../block-commands";
 
 const HEADING_ICONS = [

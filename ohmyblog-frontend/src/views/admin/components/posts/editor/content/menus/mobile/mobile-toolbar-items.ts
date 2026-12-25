@@ -15,7 +15,7 @@ import {
   Trash2,
   Underline,
   Undo2,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import {
   RiDeleteColumn,
   RiDeleteRow,

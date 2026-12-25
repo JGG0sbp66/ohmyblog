@@ -2,7 +2,7 @@
 import { ref, nextTick, onMounted, onBeforeUnmount, type Ref } from "vue";
 import type { Component } from "vue";
 import type { Editor } from "@tiptap/core";
-import { Type } from "lucide-vue-next";
+import { Type } from "@lucide/vue";
 import { decideBlockIcon } from "./block-icon";
 
 /**

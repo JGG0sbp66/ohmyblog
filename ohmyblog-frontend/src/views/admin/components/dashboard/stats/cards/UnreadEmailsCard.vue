@@ -4,7 +4,7 @@
  * 独立拉取未读邮件数据，在仪表盘统计行中展示
  */
 import { computed, onMounted, ref } from "vue";
-import { Mail } from "lucide-vue-next";
+import { Mail } from "@lucide/vue";
 import { storeToRefs } from "pinia";
 import { useLang } from "@/composables/lang.hook";
 import DashboardCardLayout from "../DashboardCardLayout.vue";

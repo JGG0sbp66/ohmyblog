@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { Editor } from "@tiptap/core";
-import { GripVertical, Scissors, Copy, Trash2 } from "lucide-vue-next";
+import { GripVertical, Scissors, Copy, Trash2 } from "@lucide/vue";
 import { RiTableView } from "@remixicon/vue";
 import DropButton from "@/components/common/button/DropButton.vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";

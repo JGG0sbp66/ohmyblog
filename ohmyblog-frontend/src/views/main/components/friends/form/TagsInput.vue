@@ -1,7 +1,7 @@
 <!-- src/views/main/components/friends/form/TagsInput.vue -->
 <script setup lang="ts">
 import { ref, computed } from "vue";
-import { X } from "lucide-vue-next";
+import { X } from "@lucide/vue";
 import BaseInputWrapper from "@/components/base/input/BaseInputWrapper.vue";
 import FieldLabel from "@/components/base/input/FieldLabel.vue";
 

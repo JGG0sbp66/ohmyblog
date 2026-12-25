@@ -8,7 +8,7 @@
       FriendLinkDetailActions → 操作按钮 + API 逻辑 + 拒绝弹窗
 -->
 <script setup lang="ts">
-import { Link2 } from "lucide-vue-next";
+import { Link2 } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import FriendLinkHeaderInfo from "./FriendLinkHeaderInfo.vue";
 import FriendLinkDetailBody from "./FriendLinkDetailBody.vue";

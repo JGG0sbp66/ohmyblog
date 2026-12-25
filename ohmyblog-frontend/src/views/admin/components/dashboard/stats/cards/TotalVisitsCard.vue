@@ -4,7 +4,7 @@
  * 接收 counts 中的 totalViews，在仪表盘统计行中展示
  */
 import { computed } from "vue";
-import { BarChart3 } from "lucide-vue-next";
+import { BarChart3 } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import DashboardCardLayout from "../DashboardCardLayout.vue";
 

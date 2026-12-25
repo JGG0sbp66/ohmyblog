@@ -11,7 +11,7 @@ import type { EmailLogItem } from "./types";
 import { getEmailLogPreviewUrl } from "@/api/email.api";
 import { useLang } from "@/composables/lang.hook";
 import { useEmailStore } from "@/stores/email.store";
-import { Inbox } from "lucide-vue-next";
+import { Inbox } from "@lucide/vue";
 import EmailHeaderInfo from "./EmailHeaderInfo.vue";
 
 const props = defineProps<{

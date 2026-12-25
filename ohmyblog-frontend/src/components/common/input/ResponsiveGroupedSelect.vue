@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, type Component } from "vue";
-import { ListFilter } from "lucide-vue-next";
+import { ListFilter } from "@lucide/vue";
 import { RiCheckLine } from "@remixicon/vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import BaseSheet from "@/components/base/pop/BaseSheet.vue";

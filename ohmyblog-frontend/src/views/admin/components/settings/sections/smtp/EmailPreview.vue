@@ -3,7 +3,7 @@
 import { useLang } from "@/composables/lang.hook";
 import { useSystemStore } from "@/stores/system.store";
 import BrowserMockup from "@/components/common/container/BrowserMockup.vue";
-import { Inbox } from "lucide-vue-next";
+import { Inbox } from "@lucide/vue";
 import TemplatePreview from "./TemplatePreview.vue";
 import EmailHeaderInfo from "@/views/admin/components/emails/EmailHeaderInfo.vue";
 import { computed } from "vue";

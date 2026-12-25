@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
-import { ChevronLeft, ChevronRight } from "lucide-vue-next";
+import { ChevronLeft, ChevronRight } from "@lucide/vue";
 
 const props = defineProps<{
   currentPage: number;

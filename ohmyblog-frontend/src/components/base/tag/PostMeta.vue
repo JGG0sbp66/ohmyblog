@@ -1,6 +1,6 @@
 <!-- src/components/base/tag/PostMeta.vue -->
 <script setup lang="ts">
-import { Calendar, Hash } from "lucide-vue-next";
+import { Calendar, Hash } from "@lucide/vue";
 
 defineProps<{
   /** 已格式化的日期字符串，如 "2024-05-01" */

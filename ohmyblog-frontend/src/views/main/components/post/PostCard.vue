@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { Eye, FileText, ChevronRight, Pin } from "lucide-vue-next";
+import { Eye, FileText, ChevronRight, Pin } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import BaseCard from "@/components/base/card/BaseCard.vue";
 import BaseTag from "@/components/base/tag/BaseTag.vue";

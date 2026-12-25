@@ -5,7 +5,7 @@
 -->
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Users } from "lucide-vue-next";
+import { Users } from "@lucide/vue";
 import FriendLinkCard from "./FriendLinkCard.vue";
 import EmptyState from "@/components/common/list/EmptyState.vue";
 import BasePagination from "@/components/base/table/BasePagination.vue";

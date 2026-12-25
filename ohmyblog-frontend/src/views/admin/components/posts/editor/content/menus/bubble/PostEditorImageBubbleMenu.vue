@@ -3,7 +3,7 @@
 import { toRef } from "vue";
 import type { Editor } from "@tiptap/core";
 import { NodeSelection } from "@tiptap/pm/state";
-import { AlignLeft, AlignCenter, AlignRight } from "lucide-vue-next";
+import { AlignLeft, AlignCenter, AlignRight } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import IconTipButton from "@/components/common/button/IconTipButton.vue";
 import { useBubbleAnchor } from "./composables/use-bubble-anchor";

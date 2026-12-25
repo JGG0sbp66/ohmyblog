@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { Mail, MailOpen } from "lucide-vue-next";
+import { Mail, MailOpen } from "@lucide/vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import ResponsiveGroupedSelect, {
   type GroupedSelectGroup,

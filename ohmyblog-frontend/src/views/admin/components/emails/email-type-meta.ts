@@ -6,7 +6,7 @@ import {
   Link2Off,
   MailCheck,
   ShieldAlert,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import type { Component } from "vue";
 import type { TEmailLogType } from "@/api/shared";
 

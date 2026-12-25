@@ -1,7 +1,7 @@
 <!-- src/views/admin/components/posts/editor/content/menus/bubble/sections/BubbleTableSection.vue -->
 <script setup lang="ts">
 import type { Editor } from "@tiptap/core";
-import { Trash2 } from "lucide-vue-next";
+import { Trash2 } from "@lucide/vue";
 import IconTipButton from "@/components/common/button/IconTipButton.vue";
 import BubbleCellBgButton from "../buttons/BubbleCellBgButton.vue";
 import { useTableCommands } from "../composables/use-table-commands";

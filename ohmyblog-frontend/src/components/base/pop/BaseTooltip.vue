@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useMediaQuery } from "@vueuse/core";
-import { CircleHelp } from "lucide-vue-next";
+import { CircleHelp } from "@lucide/vue";
 
 /**
  * BaseTooltip — 通用 Tooltip 组件

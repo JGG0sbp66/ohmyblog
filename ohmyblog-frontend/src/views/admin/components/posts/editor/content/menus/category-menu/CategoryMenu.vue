@@ -1,6 +1,6 @@
 <!-- src/views/admin/components/posts/editor/content/menus/category-menu/CategoryMenu.vue -->
 <script setup lang="ts">
-import { ChevronRight } from "lucide-vue-next";
+import { ChevronRight } from "@lucide/vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import IconTipButton from "@/components/common/button/IconTipButton.vue";
 import type { MenuGroup, MenuItem } from "./category-menu.types";

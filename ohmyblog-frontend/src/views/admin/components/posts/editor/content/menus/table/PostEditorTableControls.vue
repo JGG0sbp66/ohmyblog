@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, toRef } from "vue";
 import type { Editor } from "@tiptap/core";
-import { Plus } from "lucide-vue-next";
+import { Plus } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import { useTableGeometry } from "./composables/use-table-geometry";
 import { useCellSelection } from "./composables/use-cell-selection";
