@@ -74,3 +74,4 @@ data/
 # --- AI 工具 ---
 .zcode/
 AGENTS.md
+.agents/
