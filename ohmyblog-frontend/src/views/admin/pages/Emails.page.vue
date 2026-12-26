@@ -19,7 +19,11 @@ import type {
 const emailStore = useEmailStore();
 
 // 过滤与状态追踪
-const filters = ref<TFilters>({ type: undefined, isRead: undefined });
+const filters = ref<TFilters>({
+  type: undefined,
+  isRead: undefined,
+  status: undefined,
+});
 
 // 当前选中的邮件项（用于右侧详情展示）
 const selectedItem = ref<EmailLogItem | null>(null);
@@ -50,6 +54,7 @@ watch(() => emailStore.pendingOpenItem, consumePending);
       <!-- 操作区域 -->
       <EmailListActions
         v-model:isRead="filters.isRead"
+        v-model:status="filters.status"
         v-model:type="filters.type"
       />
       <!-- 消息列表 -->

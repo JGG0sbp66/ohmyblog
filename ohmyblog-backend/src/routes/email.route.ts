@@ -70,15 +70,33 @@ export const emailRoute = new Elysia({ name: "emailRoute" })
 					query: EmailLogQueryDTO,
 				},
 			)
+			// === 单条记录显式标记已读（失败邮件确认后由站长主动触发） ===
+			.post(
+				"/logs/:uuid/mark-read",
+				async ({ params }) => {
+					await emailLogDao.markAsRead(params.uuid);
+					return null;
+				},
+				{
+					beforeHandle: ensureAdminIfExists,
+					detail: { summary: "将单条邮件记录标记为已读" },
+					params: t.Object({ uuid: t.String() }),
+				},
+			)
 			// === 邮件预览（重新渲染 HTML）===
 			// 直接返回 text/html，前端可用 <iframe :src="..."> 内联渲染
 			.get(
 				"/logs/:uuid/preview",
 				async ({ params }) => {
-					const html = await emailSenderService.previewEmailLog(params.uuid);
+					const { html, status } = await emailSenderService.previewEmailLog(
+						params.uuid,
+					);
 
-					// 预览时自动标记为已读
-					await emailLogDao.markAsRead(params.uuid);
+					// 成功邮件预览即视为已读；失败邮件需站长显式确认已读，
+					// 避免打开页面自动选中 + iframe 预览把失败提醒静默吞掉
+					if (status !== "failed") {
+						await emailLogDao.markAsRead(params.uuid);
+					}
 
 					// 特判：直接返回 Response 对象以绕过 responsePlugin 的统一 JSON 包装
 					// 否则 HTML 字符串会被包装成 { success: true, data: "<html>...</html>" }，导致 iframe 无法正常渲染

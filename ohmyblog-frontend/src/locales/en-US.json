@@ -952,10 +952,59 @@
         "friend_link_rejected": "Friend Link Rejected"
       },
       "statuses": {
-        "failed": "Failed"
+        "failed": "Failed",
+        "read": "Read"
       },
       "preview": {
-        "errorMessageLabel": "Error"
+        "failedBannerTitle": "Delivery failed — the recipient did not receive this email",
+        "failedPreviewNotice": "Below is a template re-rendered from the saved parameters, not proof of delivery.",
+        "goSmtpSettings": "Check SMTP settings & connection",
+        "markAsRead": "Mark as read",
+        "showRawError": "Show raw error",
+        "hideRawError": "Hide raw error",
+        "rawErrorLabel": "Raw error message",
+        "copy": "Copy"
+      },
+      "errorReasons": {
+        "timeout": {
+          "title": "Connection to SMTP server timed out",
+          "s1": "Verify the SMTP host and port are correct, and that your server's firewall / security group allows this outbound port.",
+          "s2": "Some VPS providers block outbound ports 25 / 465. If 465 keeps timing out, try port 587 (STARTTLS) supported by your provider."
+        },
+        "greeting": {
+          "title": "SMTP greeting never received from server",
+          "s1": "Port and encryption mode may not match: port 465 uses implicit TLS (SSL), while port 587 uses STARTTLS.",
+          "s2": "If encryption is correct, the port may be filtered by your hosting provider — try port 587 instead."
+        },
+        "dns": {
+          "title": "SMTP server hostname could not be resolved",
+          "s1": "Check the SMTP hostname spelling (enter the domain only, without an https:// prefix).",
+          "s2": "If the hostname is correct, check your server's DNS resolver configuration."
+        },
+        "refused": {
+          "title": "Connection refused by SMTP host on this port",
+          "s1": "The host is reachable, but no SMTP service is listening on this port, or a firewall actively rejected it.",
+          "s2": "Check the port number (usually 465 or 587) and confirm SMTP is enabled with your email provider."
+        },
+        "auth": {
+          "title": "SMTP username or password authentication failed",
+          "s1": "Providers like QQ Mail and 163 Mail usually require an app-specific password / authorization code, not your login password.",
+          "s2": "Make sure SMTP is enabled in your mailbox settings and third-party client sign-in is allowed."
+        },
+        "tls": {
+          "title": "SSL/TLS handshake failed or certificate error",
+          "s1": "Check port and encryption pairing: use implicit TLS (SSL) for 465 and STARTTLS for 587 — do not mix them.",
+          "s2": "For invalid or mismatched certificate errors, verify the server clock and confirm the SMTP host matches the certificate."
+        },
+        "network": {
+          "title": "Network connection to SMTP server dropped or unreachable",
+          "s1": "Often caused by blocked outbound traffic to SMTP, or a port reset because it does not accept the selected encryption mode.",
+          "s2": "Check VPS outbound rules and security groups, or retry over port 587 (STARTTLS)."
+        },
+        "unknown": {
+          "title": "Email delivery failed",
+          "s1": "Expand the raw error below for details, or go to SMTP settings to run a connection test."
+        }
       },
       "body_preview": {
         "smtp_test": "SMTP connection test, sender: {senderEmail}",

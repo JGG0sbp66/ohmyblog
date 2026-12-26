@@ -88,6 +88,17 @@ watch(
   },
 );
 
+// 从通知铃铛进入详情时，selectedItem 可能是另一个同 uuid 的对象引用；
+// 当详情侧把邮件标为已读后，同步回列表内对应条目，避免左侧仍显示未读加粗样式
+watch(
+  () => [props.modelValue?.uuid, props.modelValue?.isRead] as const,
+  ([uuid, isRead]) => {
+    if (!uuid || !isRead) return;
+    const target = list.value.find((i) => i.uuid === uuid);
+    if (target) target.isRead = true;
+  },
+);
+
 // 每一页加载完成后，继续检查是否需要加载下一页
 watch(isLoading, (loading) => {
   if (!loading) checkAndLoadMore();

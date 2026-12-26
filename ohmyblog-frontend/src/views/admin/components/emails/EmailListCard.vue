@@ -6,8 +6,10 @@
   - 针对发送失败的邮件显示错误标识
 -->
 <script setup lang="ts">
+import { computed } from "vue";
 import type { EmailLogItem } from "./types";
 import { getEmailBodyPreview } from "@/utils/email";
+import { formatEmailError } from "@/utils/email-error";
 import { formatShortTime } from "@/utils/date";
 import BaseTag from "@/components/base/tag/BaseTag.vue";
 import { useLang } from "@/composables/lang.hook";
@@ -19,6 +21,13 @@ const props = defineProps<{
 }>();
 
 const { t } = useLang();
+
+/** 失败原因摘要：选中与未选中都展示，避免高亮底色下看不出失败 */
+const errorInfo = computed(() =>
+  props.item.status === "failed"
+    ? formatEmailError(props.item.errorMessage, t)
+    : null,
+);
 </script>
 
 <template>
@@ -74,14 +83,20 @@ const { t } = useLang();
       {{ getEmailBodyPreview(item, t) }}
     </p>
 
-    <div v-if="!active && item.status === 'failed'" class="mt-2">
+    <div v-if="errorInfo" class="mt-2 flex min-w-0 items-center gap-2">
       <BaseTag
         type="error"
-        size="sm"
-        class="px-1.5 py-0.5 text-[9px] uppercase font-bold"
+        :show-icon="false"
+        class="shrink-0 tracking-wide uppercase"
       >
         {{ t("views.emails.statuses.failed") }}
       </BaseTag>
+      <span
+        class="truncate text-[11px] text-red-600/90 dark:text-red-400/90"
+        :title="errorInfo.title"
+      >
+        {{ errorInfo.title }}
+      </span>
     </div>
   </div>
 </template>

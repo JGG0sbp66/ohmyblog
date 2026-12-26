@@ -54,3 +54,11 @@ export const getEmailUnreadCount = () => {
 export const markAllEmailsAsRead = () => {
   return unwrap(api.api.email["mark-all-read"].post());
 };
+
+/**
+ * POST /api/email/logs/:uuid/mark-read
+ * 将单条邮件记录显式标记为已读（失败邮件确认后调用）
+ */
+export const markEmailLogAsRead = (uuid: string) => {
+  return unwrap(api.api.email.logs({ uuid })["mark-read"].post());
+};

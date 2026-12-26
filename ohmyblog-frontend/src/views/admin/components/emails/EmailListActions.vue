@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { Mail, MailOpen } from "@lucide/vue";
+import { Mail, MailOpen, MailX } from "@lucide/vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import ResponsiveGroupedSelect, {
   type GroupedSelectGroup,
 } from "@/components/common/input/ResponsiveGroupedSelect.vue";
 import { useLang } from "@/composables/lang.hook";
-import { emailLogTypes, type TEmailLogType } from "@/api/shared";
+import {
+  emailLogTypes,
+  type TEmailLogStatus,
+  type TEmailLogType,
+} from "@/api/shared";
 import {
   emailTypeMeta,
   type EmailTypeGroup,
@@ -14,13 +18,31 @@ import {
 
 const props = defineProps<{
   isRead?: boolean;
+  status?: TEmailLogStatus;
   type?: TEmailLogType | "all";
 }>();
 
 const emit = defineEmits<{
   "update:isRead": [value: boolean | undefined];
+  "update:status": [value: TEmailLogStatus | undefined];
   "update:type": [value: TEmailLogType | undefined];
 }>();
+
+// 「全部 / 未读 / 失败」是互斥的三个常用视图预设，避免混排两个独立维度造成误解
+const selectAll = () => {
+  emit("update:status", undefined);
+  emit("update:isRead", undefined);
+};
+
+const selectUnread = () => {
+  emit("update:status", undefined);
+  emit("update:isRead", false);
+};
+
+const selectFailed = () => {
+  emit("update:isRead", undefined);
+  emit("update:status", "failed");
+};
 
 const { t } = useLang();
 
@@ -50,15 +72,15 @@ const typeGroups = computed<GroupedSelectGroup[]>(() =>
 
 <template>
   <div
-    class="flex items-center justify-between gap-2 border-b border-border/40 p-4"
+    class="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 p-4"
   >
-    <div class="flex items-center gap-1.5 rounded-2xl bg-bg-muted-soft p-1">
+    <div class="flex items-center gap-1 rounded-2xl bg-bg-muted-soft p-1">
       <div class="h-9">
         <ButtonSecondary
           class="h-full w-full text-sm gap-1.5!"
-          :is-active="isRead === undefined"
+          :is-active="isRead === undefined && status !== 'failed'"
           :text="t('views.emails.filters.all')"
-          @click="emit('update:isRead', undefined)"
+          @click="selectAll"
         >
           <Mail class="h-3.5 w-3.5" />
         </ButtonSecondary>
@@ -66,11 +88,21 @@ const typeGroups = computed<GroupedSelectGroup[]>(() =>
       <div class="h-9">
         <ButtonSecondary
           class="h-full w-full text-sm gap-1.5!"
-          :is-active="isRead === false"
+          :is-active="isRead === false && status !== 'failed'"
           :text="t('views.emails.filters.unread')"
-          @click="emit('update:isRead', false)"
+          @click="selectUnread"
         >
           <MailOpen class="h-3.5 w-3.5" />
+        </ButtonSecondary>
+      </div>
+      <div class="h-9">
+        <ButtonSecondary
+          class="h-full w-full text-sm gap-1.5!"
+          :is-active="status === 'failed'"
+          :text="t('views.emails.statuses.failed')"
+          @click="selectFailed"
+        >
+          <MailX class="h-3.5 w-3.5 text-red-500 dark:text-red-400" />
         </ButtonSecondary>
       </div>
     </div>
