@@ -90,6 +90,8 @@ export async function runResetPassword(args: string[]) {
 	const password = generatePassword();
 	const passwordHash = await Bun.password.hash(password);
 	await userDao.update(target.uuid, { passwordHash });
+	// 递增会话版本号：密码重置后此前签发的所有 auth_token 立即作废
+	await userDao.incrementTokenVersion(target.uuid);
 
 	if (disableTwoFactor && target.twoFactorEnabled) {
 		await twoFactorDao.deleteByUser(target.uuid);
@@ -101,8 +103,7 @@ export async function runResetPassword(args: string[]) {
 		});
 	}
 
-	// 3. 输出。就这两行。已签发的 auth_token 不受影响：项目的 JWT 没有
-	//    黑名单，改密码不会踢掉现有会话
+	// 3. 输出。只打印账号与新密码两行。
 	console.log(`账号：${target.username} <${target.email}>`);
 	console.log(`新密码：${password}`);
 }

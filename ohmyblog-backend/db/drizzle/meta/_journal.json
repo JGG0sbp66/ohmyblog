@@ -120,6 +120,13 @@
       "when": 1786868709283,
       "tag": "0016_free_photon",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1798000000000,
+      "tag": "0017_add_user_token_version",
+      "breakpoints": true
     }
   ]
 }

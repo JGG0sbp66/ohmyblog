@@ -128,12 +128,28 @@ export const authRoute = new Elysia({ name: "authRoute" }).group(
 			// === 更新当前账号信息 ===
 			.patch(
 				"/me",
-				async ({ user, body }) => {
+				async ({ user, body, jwt, cookie }) => {
 					if (!user) {
 						throw new BusinessError("未登录或会话已过期", { status: 401 });
 					}
 
 					const updatedUser = await authService.updateAccount(user.uuid, body);
+
+					// 修改密码后旧 token_version 已全部失效，给当前浏览器换发新版本 Cookie：
+					// 本机保持登录不中断，其他设备持有的旧 JWT 立即失效
+					if (body.password) {
+						await issueAuthCookie({
+							jwt,
+							cookie,
+							user: {
+								uuid: updatedUser.uuid,
+								username: updatedUser.username,
+								role: updatedUser.role,
+								tokenVersion: updatedUser.tokenVersion,
+							},
+						});
+					}
+
 					return {
 						message: "保存成功",
 						user: {
@@ -205,7 +221,12 @@ export const authRoute = new Elysia({ name: "authRoute" }).group(
 			// === 登出接口 ===
 			.post(
 				"/logout",
-				({ cookie }) => {
+				async ({ user, cookie }) => {
+					// 服务端吊销会话：版本号 +1 后旧 JWT 立即失效（CWE-613）。
+					// 演示模式的虚拟身份不对应数据库用户，只清 Cookie、不改库里的版本号。
+					if (user && !isDemoUser(user)) {
+						await authService.logout(user.uuid);
+					}
 					cookie.auth_token?.remove();
 					return { message: "登出成功" };
 				},

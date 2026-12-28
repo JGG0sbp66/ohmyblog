@@ -2,8 +2,9 @@
 //
 // 签发 auth_token 并写入 cookie 的唯一出口。
 //
-// 有两个调用点：普通登录（auth.route /login）和两步验证第二步
-// （two-factor.route /verify）。这两处原本各自复制了一份 cookie 选项，
+// 调用点包括：普通登录（auth.route /login）、两步验证第二步
+// （two-factor.route /verify）、修改密码后给本机换发新凭证（auth.route /me PATCH）。
+// 这几处原本各自复制了一份 cookie 选项，
 // 一旦要调 sameSite、有效期或 secure，漏改的那一份正好是登录相关的路径，
 // 所以收拢成一份，宁可多一层间接。
 
@@ -43,6 +44,7 @@ export const issueAuthCookie = async ({
 		uuid: user.uuid,
 		role: user.role,
 		username: user.username,
+		tokenVersion: user.tokenVersion,
 	});
 
 	// TODO(HTTP 访问无法登录)：生产环境 secure 恒为 true，但浏览器不会保存由纯

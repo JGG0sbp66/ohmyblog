@@ -161,8 +161,22 @@ class AuthService {
 
 		return {
 			requiresTwoFactor: false as const,
-			user: { uuid: user.uuid, username: user.username, role: user.role },
+			user: {
+				uuid: user.uuid,
+				username: user.username,
+				role: user.role,
+				tokenVersion: user.tokenVersion,
+			},
 		};
+	}
+
+	/**
+	 * 退出登录：递增 token_version，使该用户此前签发的 JWT 全部失效（CWE-613）
+	 * @param uuid 当前登录用户 uuid
+	 */
+	async logout(uuid: string) {
+		await userDao.incrementTokenVersion(uuid);
+		this.logger.info({ userId: uuid }, "用户登出，旧会话已吊销");
 	}
 
 	/**
@@ -456,6 +470,7 @@ class AuthService {
 			username?: string;
 			email?: string;
 			passwordHash?: string;
+			tokenVersion?: number;
 		} = {};
 
 		if (data.username) updateData.username = data.username;
@@ -478,6 +493,8 @@ class AuthService {
 			}
 
 			updateData.passwordHash = await Bun.password.hash(data.password);
+			// 改密码使所有旧 token_version 的 JWT 失效；路由层会给本机换发新版本 Cookie
+			updateData.tokenVersion = currentUser.tokenVersion + 1;
 		}
 
 		// 如果没有需要更新的内容，直接返回当前记录

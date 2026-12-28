@@ -166,7 +166,10 @@ class EmailVerificationDao {
 
 			const updated = tx
 				.update(user)
-				.set({ passwordHash })
+				.set({
+					passwordHash,
+					tokenVersion: sql`${user.tokenVersion} + 1`,
+				})
 				.where(eq(user.uuid, userUuid))
 				.returning({ uuid: user.uuid })
 				.all();
