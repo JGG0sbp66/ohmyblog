@@ -36,6 +36,9 @@ class EmailDispatchService {
 			requireTLS: smtpConfig.port === 587,
 			connectionTimeout: 10000,
 			greetingTimeout: 10000,
+			// TODO(SMTP 超时)：补充 socketTimeout: 30000。当前未设置时 nodemailer 默认 10 分钟，
+			// 远大于忘记密码 60s 重发冷却期；邮件在 DATA 阶段卡死时会跨冷却窗口，放大迟到回滚
+			// 误删新冷却的概率（见 reset-password-throttle.ts 的 TODO(节流回滚竞态)）。
 		});
 	}
 

@@ -89,6 +89,12 @@ export const beginResetPasswordSend = (
  * undefined，跳过即可（说明窗口本来就已自然结束，无需还原）。
  */
 export const rollbackResetPasswordSend = (userUuid: string): void => {
+	// TODO(节流回滚竞态)：回滚未区分当前冷却属于哪一次发信。若某次发信卡超过 60s 冷却期
+	// （SMTP socketTimeout 未设，默认 10 分钟），冷却后新请求 B 已占用新冷却，此时 A 迟到失败
+	// 回滚会把 B 的新冷却 delete 掉，导致后续请求 C 绕过冷却连发（已在 Docker 容器用真实 SMTP
+	// 复现：B 与 C 发信间隔仅 6.5s，规定最小间隔 60s）。
+	// 修复思路：begin 占用时写入递增票据号并返回给调用方，rollback 凭票据号匹配当前冷却才撤销；
+	// 旧票据号的迟到回滚直接忽略。同时把小时配额的扣减绑定到同一次票据占用上。
 	cooldown.delete(userUuid);
 
 	const window = hourlyCount.get(userUuid);

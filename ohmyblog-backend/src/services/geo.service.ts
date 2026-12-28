@@ -43,7 +43,8 @@ class GeoService {
 	 * IP -> GeoInfo 缓存，避免短时间内对同一 IP 反复调用外部 API。
 	 * 用 TTLCache 而不是裸 Map：裸 Map 的过期条目只会在同 IP 再查时被
 	 * 覆盖、从不删除，也没有条目上限 —— 互联网访客的 IP 长尾无限多，
-	 * 跑久了就是只增不减的泄漏。TTL 到期即删，maxSize 满了淘汰最早的
+	 * 跑久了就是只增不减的泄漏。过期条目在下次 get 命中该 key 时删除，槽位满时由
+	 * set 按插入顺序淘汰最早的键腾出空间（maxSize 保证内存上限）
 	 */
 	private readonly cache = new TTLCache<string, GeoInfo>({
 		ttlMs: this.CACHE_TTL_MS,
