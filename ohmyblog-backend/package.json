@@ -1,6 +1,6 @@
 {
 	"name": "ohmyblog-backend",
-	"version": "1.3.11",
+	"version": "1.3.12",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"dev": "bun run --watch src/index.ts",
