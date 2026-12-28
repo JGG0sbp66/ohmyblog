@@ -7,7 +7,7 @@
 -->
 <script setup lang="ts">
 import { ref, watch } from "vue";
-import { XCircle } from "lucide-vue-next";
+import { XCircle } from "@lucide/vue";
 import BaseModal from "@/components/base/pop/BaseModal.vue";
 import TipTextarea from "@/components/common/input/TipTextarea.vue";
 import ButtonPrimary from "@/components/base/button/ButtonPrimary.vue";

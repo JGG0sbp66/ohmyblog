@@ -1,7 +1,7 @@
 <!-- src/components/theme/ToggleColor.vue -->
 <script lang="ts" setup>
 import { useTheme } from "@/composables/theme.hook";
-import { Palette } from "lucide-vue-next";
+import { Palette } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import FooterDrop from "@/components/common/button/FooterDrop.vue";
 import ColorSlider from "@/components/base/slider/ColorSlider.vue";

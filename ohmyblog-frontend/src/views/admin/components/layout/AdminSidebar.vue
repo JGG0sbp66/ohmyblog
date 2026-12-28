@@ -4,7 +4,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 import { useRouter, useRoute } from "vue-router";
 import { onKeyStroke, useScrollLock } from "@vueuse/core";
-import { LayoutDashboard, Link2, Mail, Settings, X } from "lucide-vue-next";
+import { LayoutDashboard, Link2, Mail, Settings, X } from "@lucide/vue";
 import { RiQuillPenLine } from "@remixicon/vue";
 import { useLang } from "@/composables/lang.hook";
 import { useIsMobile } from "@/composables/breakpoint.hook";

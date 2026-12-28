@@ -14,6 +14,7 @@ export const demoUser: JwtUserPayload = {
 	uuid: DEMO_USER_UUID,
 	role: "admin",
 	username: "demo",
+	tokenVersion: 0,
 };
 
 /** 判断某个 context.user 是不是虚拟演示身份（真实登录的管理员不会命中） */

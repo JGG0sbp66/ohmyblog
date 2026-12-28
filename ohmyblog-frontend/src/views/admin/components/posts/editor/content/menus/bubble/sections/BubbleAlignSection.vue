@@ -8,7 +8,7 @@ import {
   AlignRight,
   IndentIncrease,
   IndentDecrease,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import GroupedDropButton from "@/components/common/button/GroupedDropButton.vue";
 import type { DropdownItem } from "@/components/common/button/GroupedDropButton.vue";

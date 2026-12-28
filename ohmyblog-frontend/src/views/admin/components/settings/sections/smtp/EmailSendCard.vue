@@ -13,6 +13,7 @@ import { useToast } from "@/composables/toast.hook";
 import { useLang } from "@/composables/lang.hook";
 import { useListEditor } from "@/composables/list-editor.hook";
 import { generateId } from "@/utils/id";
+import { formatEmailError } from "@/utils/email-error";
 import { sendTestEmail } from "@/api/email.api";
 
 const { t } = useLang();
@@ -81,8 +82,17 @@ const handleSend = async () => {
     if (result?.message) {
       toast.success(t(`api.success.${result.message}`));
     }
-  } catch (error: any) {
-    useToast.error(t(`api.errors.${error}`));
+  } catch (error: unknown) {
+    const raw =
+      typeof error === "string"
+        ? error
+        : String((error as Error)?.message ?? error ?? "");
+    const info = formatEmailError(raw, t);
+    toast.error(
+      info.suggestions[0]
+        ? `${info.title}：${info.suggestions[0]}`
+        : info.title,
+    );
   } finally {
     isSending.value = false;
   }

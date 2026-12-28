@@ -69,7 +69,7 @@
     0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
-/* 选中态对勾：复用 lucide-vue-next Check 的 SVG path（stroke-width=4 与 BaseCheckbox 一致），
+/* 选中态对勾：复用 @lucide/vue Check 的 SVG path（stroke-width=4 与 BaseCheckbox 一致），
  * 内联成 data URI 作为 background-image。
  * input 是自闭合元素不能放 SVG 子节点，但可以走 background-image 路径 —— 形状仍是 Lucide。
  *

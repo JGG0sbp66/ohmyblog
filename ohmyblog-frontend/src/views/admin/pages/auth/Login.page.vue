@@ -75,6 +75,11 @@ onMounted(loadCaptcha);
 // 状态
 const isSubmitting = ref(false);
 
+// TODO(HTTP 访问无法登录)：登录接口成功但 cookie 没存下时，fetchMe() 的失败被
+// store 吞掉，这里照样跳 dashboard，路由守卫再查一次 /me 又把人送回登录页，
+// 用户看到的就是"点了没反应"，反复点还会撞上 auth.service.ts 的登录限流。
+// 应在会话没建立时给出明确提示。根因与修复计划见
+// ohmyblog-backend/src/utils/auth-cookie.ts 的同名 TODO。
 /** 登录收尾：同步用户信息并进入后台 */
 const finishLogin = async () => {
   await authStore.fetchMe();

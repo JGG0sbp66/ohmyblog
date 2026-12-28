@@ -7,7 +7,7 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExternalLink } from "lucide-vue-next";
+import { ExternalLink } from "@lucide/vue";
 import BaseTag from "@/components/base/tag/BaseTag.vue";
 import BaseCard from "@/components/base/card/BaseCard.vue";
 import { useLang } from "@/composables/lang.hook";

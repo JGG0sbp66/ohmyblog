@@ -7,12 +7,13 @@
 
 services:
   ohmyblog:
-    image: ghcr.nju.edu.cn/jgg0sbp66/ohmyblog:${IMAGE_TAG:-latest}
+    image: ghcr.io/jgg0sbp66/ohmyblog:${IMAGE_TAG:-latest}
     container_name: ohmyblog
     restart: unless-stopped
 
+    # 默认映射 3000 端口；可通过 .env 中的 DEMO_PORT_MAPPING 指定绑定地址
     ports:
-      - "3000:3000"
+      - "${DEMO_PORT_MAPPING:-3000:3000}"
 
     environment:
       NODE_ENV: production

@@ -12,7 +12,7 @@ import {
   ExternalLink,
   GitCommitHorizontal,
   Tag,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import { storeToRefs } from "pinia";
 import { checkUpdate } from "@/api/health.api";
 import ButtonPrimary from "@/components/base/button/ButtonPrimary.vue";

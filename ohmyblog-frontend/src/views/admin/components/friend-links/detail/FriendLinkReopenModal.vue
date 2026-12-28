@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RotateCcw } from "lucide-vue-next";
+import { RotateCcw } from "@lucide/vue";
 import ConfirmModal from "@/components/base/pop/ConfirmModal.vue";
 import BaseTag from "@/components/base/tag/BaseTag.vue";
 import { useLang } from "@/composables/lang.hook";

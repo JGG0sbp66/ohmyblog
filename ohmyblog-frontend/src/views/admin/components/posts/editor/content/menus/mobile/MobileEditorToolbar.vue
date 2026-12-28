@@ -3,7 +3,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import type { Editor } from "@tiptap/core";
 import { useResizeObserver } from "@vueuse/core";
-import { Plus, X } from "lucide-vue-next";
+import { Plus, X } from "@lucide/vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import { useLang } from "@/composables/lang.hook";
 import { useKeyboardInset } from "@/composables/keyboard-inset.hook";

@@ -1,7 +1,7 @@
 # --- 阶段 1: 构建前端 ---
 # Build context 为 monorepo 根目录（即 ohmyblog-refactor/）
-# 钉死 Bun 版本以保证 Bun.Image 等内置 API 行为稳定（1.4 起运行时由 Rust 实现）
-FROM oven/bun:1.4.0 AS frontend-builder
+# 钉死 Bun 版本以保证 Bun.Image 等内置 API 行为稳定，升级时需同步 CI
+FROM oven/bun:1.4.5 AS frontend-builder
 
 # 国内网络访问 npmjs.org 极慢且大 tarball 易传输中断（Fail extracting tarball），
 # 切到 npmmirror 镜像；bun.lock 的 resolved 为空串时 tarball URL 由该配置拼接，
@@ -29,7 +29,7 @@ WORKDIR /monorepo/ohmyblog-frontend
 RUN bun run build
 
 # --- 阶段 2: 构建后端 ---
-FROM oven/bun:1.4.0 AS builder
+FROM oven/bun:1.4.5 AS builder
 
 ARG BUN_REGISTRY=https://registry.npmmirror.com
 ENV BUN_CONFIG_REGISTRY=$BUN_REGISTRY

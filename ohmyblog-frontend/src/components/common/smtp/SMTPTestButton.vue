@@ -15,6 +15,7 @@ import BaseTag from "@/components/base/tag/BaseTag.vue";
 import { useLang } from "@/composables/lang.hook";
 import { useToast } from "@/composables/toast.hook";
 import { testSMTPConnection } from "@/api/email.api";
+import { formatEmailError } from "@/utils/email-error";
 
 const props = defineProps<{
   config: {
@@ -43,6 +44,9 @@ const testStatus = ref<"idle" | "testing" | "success" | "error">("idle");
 /** 测试结果消息（成功或失败的提示文本） */
 const testMessage = ref("");
 
+/** 测试失败时的排查建议（常驻显示在标签下方，不随 toast 消失） */
+const errorHint = ref("");
+
 /**
  * 检查是否可以显示测试按钮
  * 只有当四个必填字段都填写后才显示
@@ -63,6 +67,7 @@ const canShowTest = computed(() => {
 const handleTestConnection = async () => {
   testStatus.value = "testing";
   testMessage.value = "";
+  errorHint.value = "";
 
   try {
     await testSMTPConnection({
@@ -75,10 +80,18 @@ const handleTestConnection = async () => {
 
     testStatus.value = "success";
     testMessage.value = t("views.setup.steps.step5.test.success");
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const raw =
+      typeof error === "string"
+        ? error
+        : String((error as Error)?.message ?? error ?? "");
+    const info = formatEmailError(raw, t);
     testStatus.value = "error";
-    testMessage.value = t("views.setup.steps.step5.test.error");
-    useToast.error(t(`api.errors.${error}`));
+    testMessage.value = info.title;
+    errorHint.value = info.suggestions[0] ?? "";
+    useToast.error(
+      errorHint.value ? `${info.title}：${errorHint.value}` : info.title,
+    );
   }
 };
 </script>
@@ -86,18 +99,24 @@ const handleTestConnection = async () => {
 <template>
   <!-- 只有当必填字段都填写后才显示整个测试区域 -->
   <div v-if="canShowTest" class="flex items-center justify-between gap-3">
-    <!-- 左侧：测试结果标签 -->
-    <div ref="parent" class="flex items-center gap-2">
+    <!-- 左侧：测试结果标签与排查提示 -->
+    <div ref="parent" class="flex min-w-0 flex-1 flex-col gap-1.5">
       <BaseTag v-if="testStatus === 'success'" type="success">
         {{ testMessage }}
       </BaseTag>
-      <BaseTag v-else-if="testStatus === 'error'" type="error">
-        {{ testMessage }}
-      </BaseTag>
+      <template v-else-if="testStatus === 'error'">
+        <BaseTag type="error">
+          {{ testMessage }}
+        </BaseTag>
+        <p v-if="errorHint" class="text-xs leading-relaxed text-fg-muted">
+          {{ errorHint }}
+        </p>
+      </template>
     </div>
 
     <!-- 右侧：测试按钮 -->
     <ButtonPrimary
+      class="shrink-0"
       :text="t('views.setup.steps.step5.test.button')"
       :loading="testStatus === 'testing'"
       @click="handleTestConnection"

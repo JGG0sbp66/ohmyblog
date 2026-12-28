@@ -4,7 +4,7 @@ import { ref } from "vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import DropButton from "@/components/common/button/DropButton.vue";
 import type { Component } from "vue";
-import { ChevronDown } from "lucide-vue-next";
+import { ChevronDown } from "@lucide/vue";
 
 /**
  * GroupedDropButton — 带分组下拉菜单的按钮（通用）

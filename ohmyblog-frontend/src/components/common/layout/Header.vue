@@ -4,7 +4,7 @@ import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
 import HeaderSearch from "@/components/base/search/HeaderSearch.vue";
 import SettingsButton from "@/components/common/button/SettingsButton.vue";
 import MobileNavDrawer from "@/components/common/layout/MobileNavDrawer.vue";
-import { Menu, Home, Archive, Heart } from "lucide-vue-next";
+import { Menu, Home, Archive, Heart } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import { useRouter, useRoute } from "vue-router";
 import { computed, ref, watch } from "vue";

@@ -1,6 +1,6 @@
 <!-- src/views/admin/components/posts/editor/content/menus/handle/states/HandleBlockState.vue -->
 <script setup lang="ts">
-import { GripVertical } from "lucide-vue-next";
+import { GripVertical } from "@lucide/vue";
 import type { Component } from "vue";
 import type { Editor } from "@tiptap/core";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";

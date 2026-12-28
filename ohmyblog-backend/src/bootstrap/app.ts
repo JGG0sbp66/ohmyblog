@@ -8,6 +8,7 @@ import { PUBLIC_DIR, UPLOADS_DIR } from "../constants";
 import { demoPlugin } from "../plugins/demo.plugin.js";
 import { logPlugin } from "../plugins/logger.plugin.js";
 import { responsePlugin } from "../plugins/response.plugin.js";
+import { spaFallbackPlugin } from "../plugins/spa-fallback.plugin.js";
 import { authRoute } from "../routes/auth.route.js";
 import { captchaRoute } from "../routes/captcha.route.js";
 import { configRoute } from "../routes/config.route.js";
@@ -43,18 +44,9 @@ const bunStaticRoutes = {
  */
 export async function createApp() {
 	const app = new Elysia({ serve: { routes: bunStaticRoutes } })
-		// SPA fallback：注册在 responsePlugin 之前，优先处理前端路由的 NOT_FOUND
-		// 非 /api 路径找不到路由时返回 index.html，让 Vue Router 接管
-		// /api 路径仍走 formatError 返回 JSON 错误
-		.onError({ as: "global" }, ({ code, request }) => {
-			if (
-				code === "NOT_FOUND" &&
-				existsSync(PUBLIC_DIR) &&
-				!new URL(request.url).pathname.startsWith("/api")
-			) {
-				return Bun.file(join(PUBLIC_DIR, "index.html"));
-			}
-		})
+		// SPA fallback 插件：必须在 responsePlugin 之前挂载，优先接管前端页面路由的 NOT_FOUND
+		// /api 与缺失静态资源的 404 仍由后续 responsePlugin 按 JSON 错误格式处理
+		.use(spaFallbackPlugin)
 		// 挂载插件
 		.use(logPlugin)
 		.use(responsePlugin)

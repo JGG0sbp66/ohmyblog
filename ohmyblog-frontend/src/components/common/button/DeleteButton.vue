@@ -1,7 +1,7 @@
 <!-- src/components/common/button/DeleteButton.vue -->
 <script setup lang="ts">
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";
-import { Trash2 } from "lucide-vue-next";
+import { Trash2 } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 
 const { t } = useLang();

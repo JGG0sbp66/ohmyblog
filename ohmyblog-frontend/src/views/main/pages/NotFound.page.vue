@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { ArrowLeft } from "lucide-vue-next";
+import { ArrowLeft } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import { useTyping } from "@/composables/typing.hook";
 import BaseCard from "@/components/base/card/BaseCard.vue";

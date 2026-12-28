@@ -1,6 +1,6 @@
 <!-- src/views/main/components/post/PostHeader.vue -->
 <script setup lang="ts">
-import { Eye, FileText } from "lucide-vue-next";
+import { Eye, FileText } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import PostMeta from "@/components/base/tag/PostMeta.vue";
 

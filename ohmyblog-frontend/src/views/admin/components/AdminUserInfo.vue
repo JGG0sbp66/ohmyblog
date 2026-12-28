@@ -7,7 +7,7 @@ import { useAuthStore } from "@/stores/auth.store";
 import { useSystemStore } from "@/stores/system.store";
 import { RiIdCardLine } from "@remixicon/vue";
 import ConfirmModal from "@/components/base/pop/ConfirmModal.vue";
-import { TriangleAlert } from "lucide-vue-next";
+import { TriangleAlert } from "@lucide/vue";
 
 const props = withDefaults(
   defineProps<{

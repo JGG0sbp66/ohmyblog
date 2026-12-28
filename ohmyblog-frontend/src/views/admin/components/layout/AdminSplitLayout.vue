@@ -4,7 +4,7 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { ArrowLeft } from "lucide-vue-next";
+import { ArrowLeft } from "@lucide/vue";
 import { useIsMobile } from "@/composables/breakpoint.hook";
 import { useLang } from "@/composables/lang.hook";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";

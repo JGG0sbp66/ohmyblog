@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, onMounted, watch, ref } from "vue";
 import { Toaster } from "vue-sonner";
-import { CircleCheck, CircleX, Info, TriangleAlert } from "lucide-vue-next";
+import { CircleCheck, CircleX, Info, TriangleAlert } from "@lucide/vue";
 import { useTheme } from "@/composables/theme.hook";
 import { useAuthStore } from "@/stores/auth.store";
 import { useSystemStore } from "@/stores/system.store";

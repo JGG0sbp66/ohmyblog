@@ -1,7 +1,7 @@
 <!-- src/components/base/pop/ConfirmModal.vue -->
 <script setup lang="ts">
 import { computed, type Component } from "vue";
-import { TriangleAlert, Info } from "lucide-vue-next";
+import { TriangleAlert, Info } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import BaseModal from "./BaseModal.vue";
 import ButtonPrimary from "@/components/base/button/ButtonPrimary.vue";

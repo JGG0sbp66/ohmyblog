@@ -8,7 +8,7 @@
 -->
 <script setup lang="ts">
 import { ref } from "vue";
-import { RotateCcw } from "lucide-vue-next";
+import { RotateCcw } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import { useToast } from "@/composables/toast.hook";
 import { useFriendLinkStore } from "@/stores/friend-link.store";

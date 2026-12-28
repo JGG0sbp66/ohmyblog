@@ -67,9 +67,14 @@ const showSkeleton = computed(
     emailStore.unreadCount > 0,
 );
 
+/** 本地已标已读的条目不再出现在未读弹窗里（点击跳转详情 / 显式标已读都会同步 isRead） */
+const visibleUnreadList = computed(() =>
+  unreadList.value.filter((item) => !item.isRead),
+);
+
 /** 空态：没有条目、且不处于等待中（含 badge 为 0 的乐观空态） */
 const showEmpty = computed(
-  () => unreadList.value.length === 0 && !showSkeleton.value,
+  () => visibleUnreadList.value.length === 0 && !showSkeleton.value,
 );
 
 /** 组件挂载时：如果有未读消息，静默预加载第一页数据，提升弹窗打开速度 */
@@ -143,7 +148,7 @@ const handleScrollContainer = (element: HTMLElement | null) => {
 
       <template #content>
         <NotificationPanel
-          :items="unreadList"
+          :items="visibleUnreadList"
           :unread-count="emailStore.unreadCount"
           :show-skeleton="showSkeleton"
           :show-empty="showEmpty"
@@ -171,7 +176,7 @@ const handleScrollContainer = (element: HTMLElement | null) => {
         <NotificationPanel
           mobile
           :expanded="expanded"
-          :items="unreadList"
+          :items="visibleUnreadList"
           :unread-count="emailStore.unreadCount"
           :show-skeleton="showSkeleton"
           :show-empty="showEmpty"

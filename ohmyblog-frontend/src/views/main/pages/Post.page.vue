@@ -3,7 +3,7 @@
 import { ref, shallowRef, computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useMediaQuery } from "@vueuse/core";
-import { ArrowLeft } from "lucide-vue-next";
+import { ArrowLeft } from "@lucide/vue";
 import { getPublicPostBySlug } from "@/api/post.api";
 import type { PublicPostDetail } from "@/api/post.api";
 import { useLang } from "@/composables/lang.hook";

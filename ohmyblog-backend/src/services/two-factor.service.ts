@@ -380,7 +380,12 @@ class TwoFactorService {
 		// 登录收尾：记录时间/IP + 异地告警
 		await authService.recordSuccessfulLogin(user, ip);
 
-		return { uuid: user.uuid, username: user.username, role: user.role };
+		return {
+			uuid: user.uuid,
+			username: user.username,
+			role: user.role,
+			tokenVersion: user.tokenVersion,
+		};
 	}
 }
 

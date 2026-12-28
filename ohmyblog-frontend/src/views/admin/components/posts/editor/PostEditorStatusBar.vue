@@ -1,7 +1,7 @@
 <!-- src/views/admin/components/posts/editor/PostEditorStatusBar.vue -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { Settings, PencilLine, Check } from "lucide-vue-next";
+import { Settings, PencilLine, Check } from "@lucide/vue";
 import Loading from "@/components/common/item/Loading.vue";
 import BaseTag from "@/components/base/tag/BaseTag.vue";
 import ButtonPrimary from "@/components/base/button/ButtonPrimary.vue";

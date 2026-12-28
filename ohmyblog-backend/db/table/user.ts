@@ -18,6 +18,10 @@ export const user = sqliteTable("user", {
 	// 加密后的密码哈希, 长度 255
 	passwordHash: text("password_hash").notNull(),
 
+	// 会话版本号：JWT 中携带 tokenVersion 声明，每次请求与库中值比对。
+	// 登出、修改密码、忘记密码重置、CLI 重置密码时 +1，使旧 JWT 立即失效（CWE-613）。
+	tokenVersion: integer("token_version").notNull().default(0),
+
 	// 用户角色: admin, user 等，默认 user
 	role: text("role", { enum: roles }).default("user").notNull(),
 

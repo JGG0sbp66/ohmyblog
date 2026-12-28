@@ -4,7 +4,7 @@
  * 接收 counts 中的 published，在仪表盘统计行中展示
  */
 import { computed } from "vue";
-import { FileText } from "lucide-vue-next";
+import { FileText } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import DashboardCardLayout from "../DashboardCardLayout.vue";
 

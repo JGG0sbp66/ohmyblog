@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import type { Editor } from "@tiptap/core";
-import { Link } from "lucide-vue-next";
+import { Link } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import IconTipButton from "@/components/common/button/IconTipButton.vue";
 import TipInput from "@/components/common/input/TipInput.vue";

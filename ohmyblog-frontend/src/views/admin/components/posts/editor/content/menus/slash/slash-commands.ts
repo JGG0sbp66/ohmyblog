@@ -1,7 +1,7 @@
 // src/views/admin/components/posts/editor/content/menus/slash/slash-commands.ts
 import type { Editor, Range } from "@tiptap/core";
 import type { Component } from "vue";
-import { Eraser, Image as ImageIcon } from "lucide-vue-next";
+import { Eraser, Image as ImageIcon } from "@lucide/vue";
 import { RiTableView } from "@remixicon/vue";
 import { useLang } from "@/composables/lang.hook";
 import {

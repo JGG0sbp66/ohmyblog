@@ -10,7 +10,7 @@
 -->
 <script setup lang="ts">
 import { ref, watch } from "vue";
-import { KeyRound } from "lucide-vue-next";
+import { KeyRound } from "@lucide/vue";
 import BaseModal from "@/components/base/pop/BaseModal.vue";
 import ButtonPrimary from "@/components/base/button/ButtonPrimary.vue";
 import ButtonSecondary from "@/components/base/button/ButtonSecondary.vue";

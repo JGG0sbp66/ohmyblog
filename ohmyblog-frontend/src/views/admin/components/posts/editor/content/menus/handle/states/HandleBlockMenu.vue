@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { Editor } from "@tiptap/core";
-import { Image as ImageIcon } from "lucide-vue-next";
+import { Image as ImageIcon } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import { HANDLE_MENU_GROUPS } from "../handle-menu-groups";
 import { useBlockCommands, IMAGE_ICON_COLOR } from "../../block-commands";

@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { Editor } from "@tiptap/core";
-import { Type } from "lucide-vue-next";
+import { Type } from "@lucide/vue";
 import GroupedDropButton from "@/components/common/button/GroupedDropButton.vue";
 import type { DropdownItem } from "@/components/common/button/GroupedDropButton.vue";
 import { useBlockCommands, type BlockCommand } from "../../block-commands";

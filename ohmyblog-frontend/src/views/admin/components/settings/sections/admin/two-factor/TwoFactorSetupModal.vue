@@ -13,7 +13,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import QRCode from "qrcode";
-import { ShieldCheck } from "lucide-vue-next";
+import { ShieldCheck } from "@lucide/vue";
 import BaseModal from "@/components/base/pop/BaseModal.vue";
 import BaseProgress from "@/components/base/progress/BaseProgress.vue";
 import ButtonPrimary from "@/components/base/button/ButtonPrimary.vue";

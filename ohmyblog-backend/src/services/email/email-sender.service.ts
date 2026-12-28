@@ -1,6 +1,7 @@
 // src/services/email/email-sender.service.ts
 import { randomInt } from "node:crypto";
 import type { ComponentType } from "react";
+import type { TEmailLogStatus } from "../../../db/constants/email-log.constants";
 import { emailLogDao } from "../../daos/email-log.dao";
 import type {
 	TFriendLinkApplyConfirmedEmailParams,
@@ -361,9 +362,11 @@ class EmailSenderService {
 	/**
 	 * 重新渲染历史邮件的 HTML（管理后台预览用）
 	 * @param uuid 邮件日志记录的 UUID
-	 * @returns 渲染后的 HTML 字符串
+	 * @returns 渲染后的 HTML 字符串与发送状态（供调用方区分是否自动标已读）
 	 */
-	async previewEmailLog(uuid: string): Promise<string> {
+	async previewEmailLog(
+		uuid: string,
+	): Promise<{ html: string; status: TEmailLogStatus }> {
 		const log = await emailLogDao.findById(uuid);
 		if (!log) {
 			throw new BusinessError("邮件记录不存在", { status: 404 });
@@ -371,60 +374,72 @@ class EmailSenderService {
 		const params = (log.params ?? {}) as Record<string, unknown>;
 
 		// 根据日志类型按需加载并渲染对应模板（lazy import 避免空载吃内存）
-		switch (log.type) {
-			case "smtp_test": {
-				const { SMTPTestEmail } = await import("../../templates/SMTPTestEmail");
-				return this.renderEmail(SMTPTestEmail, params as TSMTPTestEmailParams);
+		const renderTemplate = async (): Promise<string> => {
+			switch (log.type) {
+				case "smtp_test": {
+					const { SMTPTestEmail } = await import(
+						"../../templates/SMTPTestEmail"
+					);
+					return this.renderEmail(
+						SMTPTestEmail,
+						params as TSMTPTestEmailParams,
+					);
+				}
+				case "login_alert": {
+					const { LoginAlertEmail } = await import(
+						"../../templates/LoginAlertEmail"
+					);
+					return this.renderEmail(
+						LoginAlertEmail,
+						params as TLoginAlertEmailParams,
+					);
+				}
+				case "reset_password": {
+					const { ResetPasswordEmail } = await import(
+						"../../templates/ResetPasswordEmail"
+					);
+					return this.renderEmail(
+						ResetPasswordEmail,
+						params as TResetPasswordEmailParams,
+					);
+				}
+				case "friend_link_apply": {
+					const { FriendLinkApplyNotifyEmail } = await import(
+						"../../templates/FriendLinkApplyNotifyEmail"
+					);
+					return this.renderEmail(
+						FriendLinkApplyNotifyEmail,
+						params as unknown as TFriendLinkApplyNotifyEmailParams,
+					);
+				}
+				case "friend_link_apply_confirmed": {
+					const { FriendLinkApplyConfirmedEmail } = await import(
+						"../../templates/FriendLinkApplyConfirmedEmail"
+					);
+					return this.renderEmail(
+						FriendLinkApplyConfirmedEmail,
+						params as unknown as TFriendLinkApplyConfirmedEmailParams,
+					);
+				}
+				case "friend_link_approved":
+				case "friend_link_rejected": {
+					const { FriendLinkResultEmail } = await import(
+						"../../templates/FriendLinkResultEmail"
+					);
+					return this.renderEmail(
+						FriendLinkResultEmail,
+						params as unknown as TFriendLinkResultEmailParams,
+					);
+				}
+				default:
+					throw new BusinessError(`未知的邮件类型: ${log.type}`, {
+						status: 400,
+					});
 			}
-			case "login_alert": {
-				const { LoginAlertEmail } = await import(
-					"../../templates/LoginAlertEmail"
-				);
-				return this.renderEmail(
-					LoginAlertEmail,
-					params as TLoginAlertEmailParams,
-				);
-			}
-			case "reset_password": {
-				const { ResetPasswordEmail } = await import(
-					"../../templates/ResetPasswordEmail"
-				);
-				return this.renderEmail(
-					ResetPasswordEmail,
-					params as TResetPasswordEmailParams,
-				);
-			}
-			case "friend_link_apply": {
-				const { FriendLinkApplyNotifyEmail } = await import(
-					"../../templates/FriendLinkApplyNotifyEmail"
-				);
-				return this.renderEmail(
-					FriendLinkApplyNotifyEmail,
-					params as unknown as TFriendLinkApplyNotifyEmailParams,
-				);
-			}
-			case "friend_link_apply_confirmed": {
-				const { FriendLinkApplyConfirmedEmail } = await import(
-					"../../templates/FriendLinkApplyConfirmedEmail"
-				);
-				return this.renderEmail(
-					FriendLinkApplyConfirmedEmail,
-					params as unknown as TFriendLinkApplyConfirmedEmailParams,
-				);
-			}
-			case "friend_link_approved":
-			case "friend_link_rejected": {
-				const { FriendLinkResultEmail } = await import(
-					"../../templates/FriendLinkResultEmail"
-				);
-				return this.renderEmail(
-					FriendLinkResultEmail,
-					params as unknown as TFriendLinkResultEmailParams,
-				);
-			}
-			default:
-				throw new BusinessError(`未知的邮件类型: ${log.type}`, { status: 400 });
-		}
+		};
+
+		const html = await renderTemplate();
+		return { html, status: log.status };
 	}
 }
 

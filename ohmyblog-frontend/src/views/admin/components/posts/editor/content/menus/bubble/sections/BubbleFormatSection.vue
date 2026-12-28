@@ -1,7 +1,7 @@
 <!-- src/views/admin/components/posts/editor/content/menus/bubble/sections/BubbleFormatSection.vue -->
 <script setup lang="ts">
 import type { Editor } from "@tiptap/core";
-import { Bold, Italic, Strikethrough, Underline, Code } from "lucide-vue-next";
+import { Bold, Italic, Strikethrough, Underline, Code } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import IconTipButton from "@/components/common/button/IconTipButton.vue";
 import BubbleLinkButton from "../buttons/BubbleLinkButton.vue";

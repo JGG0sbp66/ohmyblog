@@ -204,7 +204,7 @@ IMAGE_TAG=1.3.6 docker compose -f docker-compose.demo.yml up -d
 ohmyblog/
 ├── img/                 # README 预览图
 ├── docker-compose.yml        # 普通部署编排
-├── docker-compose.demo.yml   # 只读演示站部署编排（国内镜像代理）
+├── docker-compose.demo.yml   # 只读演示站部署编排（官方 GHCR 源）
 ├── ohmyblog-backend/         # 后端 API 服务
 └── ohmyblog-frontend/   # 前端 Web 应用
 ```

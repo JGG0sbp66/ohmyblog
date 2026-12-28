@@ -1,4 +1,4 @@
-import { eq, or } from "drizzle-orm";
+import { eq, or, sql } from "drizzle-orm";
 import { db } from "../../db/connection";
 import { user } from "../../db/schema";
 
@@ -124,6 +124,19 @@ class UserDao {
 			.where(eq(user.uuid, uuid))
 			.returning();
 		return result[0];
+	}
+
+	/**
+	 * 原子递增会话版本号，使该用户此前签发的所有 JWT 立即失效
+	 * @param uuid 用户唯一标识
+	 */
+	async incrementTokenVersion(uuid: string) {
+		const result = await db
+			.update(user)
+			.set({ tokenVersion: sql`${user.tokenVersion} + 1` })
+			.where(eq(user.uuid, uuid))
+			.returning();
+		return result[0] ?? null;
 	}
 
 	/**

@@ -17,7 +17,7 @@
  * 外观全部来自全局 css/tiptap/code-block.css，本组件只负责 DOM 结构与复制状态。
  */
 import { onBeforeUnmount, ref } from "vue";
-import { Check, Copy, TextWrap } from "lucide-vue-next";
+import { Check, Copy, TextWrap } from "@lucide/vue";
 import { useLang } from "@/composables/lang.hook";
 import { useToast } from "@/composables/toast.hook";
 import { COPY_FEEDBACK_MS } from "@/composables/code-block";

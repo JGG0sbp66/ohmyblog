@@ -1,7 +1,7 @@
 <!-- src/components/base/tag/BaseTag.vue -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { Check, CircleX } from "lucide-vue-next";
+import { Check, CircleX } from "@lucide/vue";
 
 /**
  * 基础标签/药丸组件

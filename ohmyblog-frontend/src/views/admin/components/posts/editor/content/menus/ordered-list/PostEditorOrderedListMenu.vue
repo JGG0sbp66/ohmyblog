@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
 import type { Editor } from "@tiptap/core";
-import { RotateCcw, ListRestart, Pencil } from "lucide-vue-next";
+import { RotateCcw, ListRestart, Pencil } from "@lucide/vue";
 import { useEventListener } from "@vueuse/core";
 import BasePop from "@/components/base/pop/BasePop.vue";
 import CategoryMenu from "../category-menu/CategoryMenu.vue";
