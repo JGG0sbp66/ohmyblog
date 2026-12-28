@@ -21,20 +21,24 @@ import { sitemapRoute } from "../routes/sitemap.route.js";
 import { twoFactorRoute } from "../routes/two-factor.route.js";
 import { uploadRoute } from "../routes/upload.route.js";
 import { viewerRoute } from "../routes/viewer.route.js";
+import { serveHashedAsset, serveIndexHtml } from "../utils/http-cache";
 import { isProduction } from "../utils/runtime";
 
-// === Bun 原生静态目录路由（v1.4+）===
-// 替代 @elysiajs/static 与自写读盘路由：运行时直接读磁盘流式响应，
-// 无 Response 缓存、无启动快照，文件覆盖变大/启动后新增都能正确响应
-// （staticPlugin 的 fileCache 曾因此返回截断内容，见 d1d566c9），
-// 并原生处理 percent 解码、路径穿越防护与 ETag/304/Range。
+// === Bun 原生路由表（v1.4+，不进 Elysia 生命周期，不刷静态资源访问日志）===
+// 运行时直接读磁盘流式响应，无 Response 缓存、无启动快照，文件覆盖变大/
+// 启动后新增都能正确响应（staticPlugin 的 fileCache 曾返回截断内容，见 d1d566c9）。
+// /assets/* 使用函数处理器而非 { dir }：原生目录配置不支持自定义响应头，
+// 函数处理可附加一年 immutable 缓存头与 ETag 304，同时保留流式传输与 Range。
 const bunStaticRoutes = {
 	// 上传资源目录由 env.ts 在启动时保证存在，可直接注册
 	"/api/uploads/*": { dir: UPLOADS_DIR },
 	// 前端构建产物仅生产镜像/二进制里存在（由 build 阶段注入），
-	// 目录缺失时不能注册（Bun.serve 会报 ENOENT）
+	// 目录缺失时不注册（{ dir } 模式下缺失目录 Bun.serve 会报 ENOENT）
 	...(existsSync(join(PUBLIC_DIR, "assets"))
-		? { "/assets/*": { dir: join(PUBLIC_DIR, "assets") } }
+		? {
+				"/assets/*": (request: Request) =>
+					serveHashedAsset(request, join(PUBLIC_DIR, "assets")),
+			}
 		: {}),
 };
 
@@ -70,10 +74,11 @@ export async function createApp() {
 		);
 
 	// 挂载前端静态资源（public/ 目录由 Docker build 阶段注入）
-	// assets/ 由上方 bunStaticRoutes 的原生目录路由托管，此处只保留
-	// GET / 的显式处理，SPA 其余路由由 onError 兜底
+	// assets/ 由上方 bunStaticRoutes 托管；index.html 与 SPA 页面走 no-cache 协商
 	if (existsSync(PUBLIC_DIR)) {
-		app.get("/", () => Bun.file(join(PUBLIC_DIR, "index.html")));
+		app.get("/", ({ request }) =>
+			serveIndexHtml(request, join(PUBLIC_DIR, "index.html")),
+		);
 	}
 
 	// OpenAPI 文档：仅开发环境启用

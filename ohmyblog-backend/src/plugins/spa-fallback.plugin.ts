@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { extname, join } from "node:path";
 import { Elysia } from "elysia";
 import { PUBLIC_DIR } from "../constants";
+import { serveIndexHtml } from "../utils/http-cache";
 
 /**
  * 判断是否为应回退到前端 index.html 的页面请求（参照 connect-history-api-fallback 的核心规则）。
@@ -46,6 +47,6 @@ export const spaFallbackPlugin = new Elysia({
 	const indexPath = join(PUBLIC_DIR, "index.html");
 	if (!existsSync(indexPath) || !shouldServeSpaIndex(request)) return;
 
-	// onError 默认沿用 404 状态，必须显式构造 200 的 Response（Blob 类型自动带出 text/html）
-	return new Response(Bun.file(indexPath), { status: 200 });
+	// onError 默认沿用 404 状态，由 serveIndexHtml 显式给出 200/304 与 no-cache、ETag 头
+	return serveIndexHtml(request, indexPath);
 });
